@@ -19,6 +19,8 @@ android {
         targetSdk = 35
         versionCode = versionNum
         versionName = "1.0.$versionNum"
+        // Лише телефонні архітектури: мапа має нативні бібліотеки, так APK менший.
+        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
         buildConfigField("String", "API_BASE", "\"${env("API_BASE", "https://8sr.info/test/api/")}\"")
         // Стиль мапи (MapLibre). На тесті — OpenFreeMap, у проді — свій сервер тайлів.
         buildConfigField("String", "MAP_STYLE", "\"${env("MAP_STYLE", "https://tiles.openfreemap.org/styles/liberty")}\"")

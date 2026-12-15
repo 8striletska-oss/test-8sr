@@ -224,12 +224,14 @@ fun MissionMap(
                 else -> {}
             }
         }
+        // Новий спостерігач одразу отримує ON_START/ON_RESUME для поточного стану.
         lifecycle.addObserver(obs)
-        if (lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) mapView.onStart()
-        if (lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) mapView.onResume()
         onDispose {
             lifecycle.removeObserver(obs)
-            mapView.onPause(); mapView.onStop(); mapView.onDestroy()
+            val st = lifecycle.currentState
+            if (st.isAtLeast(Lifecycle.State.RESUMED)) mapView.onPause()
+            if (st.isAtLeast(Lifecycle.State.STARTED)) mapView.onStop()
+            mapView.onDestroy()
         }
     }
 
