@@ -20,6 +20,8 @@ android {
         versionCode = versionNum
         versionName = "1.0.$versionNum"
         buildConfigField("String", "API_BASE", "\"${env("API_BASE", "https://8sr.info/test/api/")}\"")
+        // Стиль мапи (MapLibre). На тесті — OpenFreeMap, у проді — свій сервер тайлів.
+        buildConfigField("String", "MAP_STYLE", "\"${env("MAP_STYLE", "https://tiles.openfreemap.org/styles/liberty")}\"")
         // Посилання з WhatsApp на екрани застосунку: https://<APP_LINK_HOST><APP_LINK_PATH>/?o=...
         val linkHost = env("APP_LINK_HOST", "8sr.info")
         val linkPath = env("APP_LINK_PATH", "/test/app")
@@ -50,6 +52,9 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     kotlinOptions { jvmTarget = "17" }
+    packaging {
+        resources.excludes += setOf("META-INF/LICENSE*", "META-INF/NOTICE*", "META-INF/DEPENDENCIES")
+    }
     buildFeatures {
         compose = true
         buildConfig = true
@@ -67,4 +72,7 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
+    // Мапа і MGRS
+    implementation("org.maplibre.gl:android-sdk:11.8.0")
+    implementation("mil.nga:mgrs:2.1.3")
 }

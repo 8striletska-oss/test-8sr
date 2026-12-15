@@ -114,7 +114,6 @@ fun HomeScreen(session: SessionData) {
     AutoRefresh { vm.load() }
     val name = session.name.ifBlank { "користувач" }
     val roleText = if (session.role == "admin") "адмін Постачання" else "позиція в Постачанні"
-    val days = Duration.between(LocalDateTime.now(), Missions.next.start).toDays()
     val boardNew = BoardStore.newCount()
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 20.dp)) {
@@ -160,9 +159,8 @@ fun HomeScreen(session: SessionData) {
                 Spacer(Modifier.size(14.dp))
                 Column(Modifier.weight(1f)) {
                     Text("Місії / Мапа", color = C.Text, fontSize = 17.sp, fontWeight = FontWeight.Bold)
-                    Text("Наступна: ${Missions.next.group} · ${Missions.next.shortWhen}", color = C.Text2, fontSize = 13.sp)
+                    Text(MissionStore.headline, color = C.Text2, fontSize = 13.sp)
                 }
-                if (days >= 0) Pill(if (days == 0L) "сьогодні" else "через $days дн.", C.Accent, Color(0xFF2A2010))
             }
         }
         Spacer(Modifier.height(12.dp))

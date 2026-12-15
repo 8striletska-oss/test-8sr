@@ -41,6 +41,7 @@ jobs:
           API_BASE: ${{ vars.API_BASE }}
           APP_LINK_HOST: ${{ vars.APP_LINK_HOST }}
           APP_LINK_PATH: ${{ vars.APP_LINK_PATH }}
+          MAP_STYLE: ${{ vars.MAP_STYLE }}
         run: gradle assembleRelease --no-daemon --stacktrace
 
       - name: Назва файлу
